@@ -30,7 +30,15 @@ jobs:
         shell: bash
         run: |
           sdk_dir="$HOME/.buildozer/android/platform/android-sdk"
-          sdkmanager_path="$(command -v sdkmanager)"
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          sdkmanager_path="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+          if [[ ! -x "$sdkmanager_path" ]]; then
+            sdkmanager_path="$(find "$sdk_root/cmdline-tools" -path '*/bin/sdkmanager' -executable | sort -V | tail -n 1)"
+          fi
+          if [[ ! -x "$sdkmanager_path" ]]; then
+            echo "Android sdkmanager not found under $sdk_root/cmdline-tools" >&2
+            exit 1
+          fi
           cmdline_tools_dir="$(dirname "$(dirname "$sdkmanager_path")")"
           mkdir -p "$sdk_dir"
           ln -s "$cmdline_tools_dir" "$sdk_dir/tools"
