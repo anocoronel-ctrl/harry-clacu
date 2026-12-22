@@ -6,6 +6,8 @@ Aplicación de calculadora hecha con Python, Kivy y KivyMD, preparada para compi
 
 Buildozer compila Android en Linux. En Windows, usa WSL2 con Ubuntu y ejecuta estos comandos desde la carpeta del proyecto:
 
+El APK requiere Android 7.0 (API 24) o posterior.
+
 ```bash
 sudo apt update
 sudo apt install -y git zip unzip openjdk-17-jdk python3-pip python3-venv \
