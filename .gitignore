@@ -1,0 +1,17 @@
+# Buildozer
+.buildozer/
+bin/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE and local settings
+.vscode/
+.idea/
+.env
